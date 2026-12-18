@@ -1,0 +1,28 @@
+{
+  "id": "korean",
+  "name": "Korean",
+  "emoji": "🥢",
+  "region": "East Asia",
+  "description": "Fermented pastes, chili heat and toasted sesame, with kimchi and rice at every meal.",
+  "pairings": {
+    "gochujang": ["sesame-oil", "garlic", "honey", "pork", "white-rice", "egg", "chicken", "rice-cakes"],
+    "gochugaru": ["napa-cabbage", "garlic", "ginger", "fish-sauce", "scallion", "daikon", "tofu", "bean-sprouts"],
+    "kimchi": ["pork", "tofu", "white-rice", "scallion", "egg"],
+    "doenjang": ["tofu", "zucchini", "garlic", "scallion"],
+    "sesame-oil": ["garlic", "soy-sauce", "spinach", "scallion", "sesame-seeds", "bean-sprouts", "nori"],
+    "soy-sauce": ["garlic", "brown-sugar", "pear", "beef", "ginger", "spinach"],
+    "beef": ["pear", "garlic", "sesame-oil", "scallion", "perilla-leaf", "daikon"],
+    "pork": ["garlic", "lettuce", "perilla-leaf"],
+    "lettuce": ["garlic"],
+    "egg": ["white-rice", "scallion"],
+    "white-rice": ["sesame-oil", "nori"],
+    "chicken": ["garlic", "honey", "soy-sauce"],
+    "glass-noodles": ["sesame-oil", "soy-sauce", "spinach", "shiitake", "beef"],
+    "shiitake": ["beef", "soy-sauce", "sesame-oil"],
+    "napa-cabbage": ["fish-sauce", "garlic"],
+    "rice-cakes": ["scallion"],
+    "zucchini": ["garlic", "sesame-oil"],
+    "sesame-seeds": ["spinach", "beef"],
+    "brown-sugar": ["beef"]
+  }
+}
