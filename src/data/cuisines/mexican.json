@@ -1,0 +1,33 @@
+{
+  "id": "mexican",
+  "name": "Mexican",
+  "emoji": "🌮",
+  "region": "North America",
+  "description": "Corn, beans and chilies at the core, finished with lime, cilantro and creamy, salty cheeses.",
+  "pairings": {
+    "corn": ["lime", "cotija", "crema", "chili-powder", "black-beans", "cilantro", "zucchini"],
+    "avocado": ["lime", "cilantro", "onion", "tomato", "jalapeno"],
+    "lime": ["cilantro", "jalapeno", "white-fish", "cabbage", "shrimp", "mango"],
+    "tomato": ["onion", "cilantro", "jalapeno", "lime", "oregano"],
+    "tomatillo": ["cilantro", "jalapeno", "onion", "garlic", "chicken", "pepitas"],
+    "jalapeno": ["cilantro", "onion", "pineapple"],
+    "black-beans": ["cumin", "onion", "garlic", "white-rice", "cotija", "chipotle", "oregano"],
+    "chipotle": ["chicken", "tomato", "crema", "pork"],
+    "ancho-chili": ["dark-chocolate", "cinnamon", "sesame-seeds", "almonds", "chicken"],
+    "dark-chocolate": ["cinnamon", "chili-powder", "vanilla"],
+    "cinnamon": ["vanilla", "white-rice"],
+    "pork": ["pineapple", "achiote", "orange", "onion", "cilantro", "oregano", "lime"],
+    "pineapple": ["cilantro", "lime"],
+    "achiote": ["orange", "lime"],
+    "chicken": ["lime", "cilantro"],
+    "beef": ["lime", "garlic", "cumin", "onion", "chili-powder"],
+    "white-fish": ["cabbage", "crema", "avocado"],
+    "mango": ["chili-powder"],
+    "shrimp": ["garlic", "avocado", "cucumber", "jalapeno"],
+    "cucumber": ["lime", "chili-powder"],
+    "pepitas": ["lime", "chili-powder"],
+    "zucchini": ["crema", "onion"],
+    "sesame-seeds": ["chicken"],
+    "almonds": ["cinnamon", "dark-chocolate"]
+  }
+}

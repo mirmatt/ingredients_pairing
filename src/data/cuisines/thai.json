@@ -1,0 +1,31 @@
+{
+  "id": "thai",
+  "name": "Thai",
+  "emoji": "🍜",
+  "region": "Southeast Asia",
+  "description": "A constant balance of sweet, sour, salty and hot, lifted by lemongrass, lime and fresh herbs.",
+  "pairings": {
+    "lemongrass": ["galangal", "makrut-lime-leaf", "coconut-milk", "chicken", "shrimp", "bird-eye-chili", "lime", "mushroom"],
+    "galangal": ["makrut-lime-leaf", "coconut-milk", "chicken", "mushroom"],
+    "fish-sauce": ["lime", "palm-sugar", "bird-eye-chili", "garlic", "shallot"],
+    "lime": ["bird-eye-chili", "cilantro", "palm-sugar", "shrimp", "mint", "peanuts"],
+    "palm-sugar": ["tamarind"],
+    "tamarind": ["fish-sauce", "rice-noodles", "shrimp", "peanuts"],
+    "rice-noodles": ["peanuts", "egg", "bean-sprouts", "shrimp", "tofu"],
+    "green-papaya": ["lime", "fish-sauce", "bird-eye-chili", "peanuts", "tomato", "garlic"],
+    "coconut-milk": ["thai-basil", "chicken", "shrimp", "pumpkin", "eggplant", "makrut-lime-leaf"],
+    "thai-basil": ["bird-eye-chili", "garlic", "chicken", "pork", "eggplant", "pumpkin"],
+    "cilantro": ["bird-eye-chili", "fish-sauce", "garlic"],
+    "pork": ["lime", "mint", "shallot", "fish-sauce", "bird-eye-chili", "garlic"],
+    "shallot": ["lime", "mint", "bird-eye-chili"],
+    "garlic": ["bird-eye-chili"],
+    "shrimp": ["makrut-lime-leaf", "bird-eye-chili", "garlic"],
+    "mango": ["sticky-rice", "coconut-milk"],
+    "sticky-rice": ["coconut-milk"],
+    "bean-sprouts": ["lime"],
+    "tofu": ["peanuts"],
+    "chicken": ["bird-eye-chili", "garlic", "fish-sauce"],
+    "tomato": ["lime"],
+    "egg": ["fish-sauce", "garlic"]
+  }
+}

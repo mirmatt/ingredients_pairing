@@ -1,0 +1,33 @@
+{
+  "id": "middle-eastern",
+  "name": "Middle Eastern",
+  "emoji": "🧆",
+  "region": "Levant & Persia",
+  "description": "Tahini, sumac and warm spices meet fresh herbs, pomegranate and fragrant rice.",
+  "pairings": {
+    "tahini": ["lemon", "garlic", "chickpeas", "eggplant", "dates", "parsley"],
+    "chickpeas": ["cumin", "lemon", "garlic", "parsley"],
+    "eggplant": ["garlic", "pomegranate-molasses", "yogurt", "lemon"],
+    "pomegranate-molasses": ["walnut", "bell-pepper"],
+    "sumac": ["onion", "lemon", "chicken", "tomato", "cucumber"],
+    "parsley": ["bulgur", "lemon", "tomato", "mint"],
+    "bulgur": ["mint", "tomato", "lemon", "onion"],
+    "lamb": ["cumin", "cinnamon", "allspice", "yogurt", "mint", "pine-nuts", "onion", "garlic"],
+    "yogurt": ["mint", "garlic", "cucumber", "aleppo-pepper"],
+    "zaatar": ["olive-oil", "flatbread", "tomato", "yogurt"],
+    "flatbread": ["olive-oil"],
+    "dates": ["walnut", "cardamom"],
+    "pistachio": ["rose-water", "honey", "cardamom"],
+    "rose-water": ["cardamom", "honey"],
+    "cardamom": ["coffee"],
+    "saffron": ["basmati-rice", "rose-water", "chicken"],
+    "basmati-rice": ["lentils", "onion"],
+    "lentils": ["onion", "cumin", "lemon"],
+    "allspice": ["cinnamon"],
+    "bell-pepper": ["walnut", "cumin", "aleppo-pepper"],
+    "aleppo-pepper": ["walnut", "olive-oil"],
+    "chicken": ["lemon", "garlic", "cumin"],
+    "pine-nuts": ["yogurt", "eggplant"],
+    "coffee": ["dates"]
+  }
+}
