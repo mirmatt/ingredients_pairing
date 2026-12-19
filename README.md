@@ -4,6 +4,8 @@ Pair ingredients by cuisine and taste group.
 
 Choose one of the world's major cuisines, then pick one or more ingredients to see what pairs well with them in that cuisine. Ingredients are grouped by taste family (sweet, sour, salty, bitter, umami, spicy, aromatic, rich, fresh, earthy) and can be searched, filtered by taste and sorted.
 
+On desktop, filters, ingredients and pairings sit side by side in columns that scroll independently. On small screens, one panel is shown at a time, with filters in a sheet and a bottom bar to switch views. Light and dark themes follow the system preference and can be toggled from the header.
+
 It is a fully static site: all pairing data is stored in local JSON files, with no external API.
 
 ## Tech stack
@@ -43,13 +45,17 @@ The first time you run the tests, install the browser with `npx playwright insta
 
 ```text
 src/
-  App.tsx                     Page layout
-  components/                 App components
+  App.tsx                     App shell: header, then the welcome screen or the explorer
+  index.css                   Theme colors (light and dark) and taste family colors
+  components/                 App components (desktop-explorer and mobile-explorer hold the two layouts)
     ui/                       shadcn/ui components (generated, then lint-formatted)
-  hooks/use-pairing-explorer  All app state and the lists derived from it
+  hooks/
+    use-pairing-explorer.ts   All app state and the lists derived from it
+    use-theme.ts              Light/dark theme toggle, remembered across visits
+    use-media-query.ts        Switches between the desktop and mobile layouts
   lib/
     pairings.ts               Pure functions: suggestions, filtering, sorting, grouping
-    tastes.ts                 Taste families, their labels and colors
+    tastes.ts                 Taste families and their labels
     types.ts                  Domain types
   data/
     ingredients.json          Every ingredient: display name and taste family

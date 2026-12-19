@@ -86,3 +86,16 @@ export function groupByTaste(entries: readonly IngredientEntry[]): TasteGroup[] 
     }))
     .filter((group) => group.entries.length > 0)
 }
+
+/** How many entries belong to each taste family */
+export function countByTaste(entries: readonly IngredientEntry[]): Record<TasteFamily, number> {
+  const counts = Object.fromEntries(TASTE_FAMILIES.map((taste) => [taste, 0])) as Record<TasteFamily, number>
+  for (const { ingredient } of entries) {
+    counts[ingredient.taste] += 1
+  }
+  return counts
+}
+
+export function countEntries(groups: readonly TasteGroup[]): number {
+  return groups.reduce((total, group) => total + group.entries.length, 0)
+}

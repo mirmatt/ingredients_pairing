@@ -6,6 +6,7 @@ test.describe('pairings', () => {
   })
 
   test('asks for an ingredient before showing pairings', async ({ pairingPage }) => {
+    await pairingPage.showPairings()
     await expect(pairingPage.pairingsSection).toContainText('Select an ingredient to see what pairs well with it.')
   })
 
@@ -13,8 +14,9 @@ test.describe('pairings', () => {
     const { ingredientsSection, pairingsSection } = pairingPage
 
     await pairingPage.toggleIngredient(ingredientsSection, 'Tomato')
-
     await expect(pairingPage.chip(ingredientsSection, 'Tomato')).toHaveAttribute('aria-pressed', 'true')
+
+    await pairingPage.showPairings()
     await expect(pairingsSection.getByRole('heading', { name: 'Pairs well with Tomato' })).toBeVisible()
     await expect(pairingPage.chip(pairingPage.tasteGroup(pairingsSection, 'Herbal & aromatic'), 'Basil')).toBeVisible()
     await expect(pairingPage.chip(pairingPage.tasteGroup(pairingsSection, 'Rich & creamy'), 'Mozzarella')).toBeVisible()
@@ -27,10 +29,13 @@ test.describe('pairings', () => {
     const { ingredientsSection, pairingsSection } = pairingPage
 
     await pairingPage.toggleIngredient(ingredientsSection, 'Garlic')
+    await pairingPage.showPairings()
     await expect(pairingPage.chip(pairingsSection, 'Rosemary')).toBeVisible()
 
     await pairingPage.selectCuisine('Chinese')
+    await pairingPage.showIngredients()
     await pairingPage.toggleIngredient(ingredientsSection, 'Garlic')
+    await pairingPage.showPairings()
     await expect(pairingPage.chip(pairingsSection, 'Bok choy')).toBeVisible()
     await expect(pairingPage.chip(pairingsSection, 'Rosemary')).toBeHidden()
   })
@@ -39,6 +44,7 @@ test.describe('pairings', () => {
     const { ingredientsSection, pairingsSection } = pairingPage
 
     await pairingPage.toggleIngredient(ingredientsSection, 'Tomato')
+    await pairingPage.showPairings()
     await pairingPage.toggleIngredient(pairingsSection, 'Basil')
 
     await expect(pairingPage.selectedList.getByRole('listitem')).toHaveText(['Tomato', 'Basil'])
@@ -47,16 +53,16 @@ test.describe('pairings', () => {
     await expect(pairingsSection.getByRole('button', { name: 'Capers (pairs with 1 of 2)' })).toBeVisible()
   })
 
-  test('"All selected" keeps only ingredients that pair with every selection', async ({ pairingPage }) => {
+  test('"All" keeps only ingredients that pair with every selection', async ({ pairingPage }) => {
     const { ingredientsSection, pairingsSection } = pairingPage
 
     await pairingPage.toggleIngredient(ingredientsSection, 'Tomato')
     await pairingPage.toggleIngredient(ingredientsSection, 'Basil')
+    await pairingPage.showPairings()
     await pairingPage.matchModeOption('All selected').click()
 
     await expect(pairingsSection.getByRole('heading', { name: 'Pairs well with Tomato and Basil' })).toBeVisible()
-    const suggestions = await pairingsSection.getByRole('button').allTextContents()
-    expect(suggestions.map((text) => text.replace(/\d+\/\d+.*$/, '')).sort()).toEqual(
+    expect((await pairingPage.chipNames(pairingsSection)).sort()).toEqual(
       ['Eggplant', 'Garlic', 'Mozzarella', 'Olive oil', 'Parmesan'],
     )
 
@@ -69,6 +75,7 @@ test.describe('pairings', () => {
 
     await pairingPage.toggleIngredient(ingredientsSection, 'Coffee')
     await pairingPage.toggleIngredient(ingredientsSection, 'Anchovy')
+    await pairingPage.showPairings()
     await pairingPage.matchModeOption('All selected').click()
 
     await expect(pairingsSection).toContainText('No ingredient pairs with all of the selected ones.')
@@ -81,24 +88,40 @@ test.describe('pairings', () => {
     await pairingPage.toggleIngredient(ingredientsSection, 'Basil')
     await pairingPage.toggleIngredient(ingredientsSection, 'Garlic')
 
+    await pairingPage.showPairings()
     await page.getByRole('button', { name: 'Remove Basil' }).click()
     await expect(selectedList.getByRole('listitem')).toHaveText(['Tomato', 'Garlic'])
 
     // Clicking a selected chip again deselects it
+    await pairingPage.showIngredients()
     await pairingPage.toggleIngredient(ingredientsSection, 'Garlic')
+    await pairingPage.showPairings()
     await expect(selectedList.getByRole('listitem')).toHaveText(['Tomato'])
 
     await pairingPage.clearAllButton.click()
     await expect(selectedList).toBeHidden()
   })
 
-  test('links to the pairings on small screens', async ({ pairingPage, isMobile }) => {
-    test.skip(!isMobile, 'The shortcut link is only shown on small screens')
-    const { page, ingredientsSection, pairingsSection } = pairingPage
+  test('shows ingredients and pairings side by side on desktop', async ({ pairingPage, isMobile }) => {
+    test.skip(isMobile, 'Small screens show one panel at a time')
 
-    await pairingPage.toggleIngredient(ingredientsSection, 'Tomato')
-    await page.getByRole('link', { name: 'See pairings' }).click()
+    await pairingPage.toggleIngredient(pairingPage.ingredientsSection, 'Tomato')
 
-    await expect(pairingsSection.getByRole('heading', { name: 'Pairs well with Tomato' })).toBeInViewport()
+    await expect(pairingPage.ingredientsSection).toBeInViewport()
+    await expect(pairingPage.pairingsSection).toBeInViewport()
+    await expect(pairingPage.searchInput).toBeInViewport()
+  })
+
+  test('switches between ingredients and pairings with the bottom bar on mobile', async ({ pairingPage, isMobile }) => {
+    test.skip(!isMobile, 'The bottom bar is only shown on small screens')
+
+    await expect(pairingPage.viewOption('Ingredients')).toBeChecked()
+    await pairingPage.toggleIngredient(pairingPage.ingredientsSection, 'Tomato')
+    await expect(pairingPage.viewOption('Pairings')).toHaveAccessibleName(/^Pairings \d+$/)
+
+    await pairingPage.showPairings()
+
+    await expect(pairingPage.pairingsSection.getByRole('heading', { name: 'Pairs well with Tomato' })).toBeVisible()
+    await expect(pairingPage.ingredientsSection).toBeHidden()
   })
 })

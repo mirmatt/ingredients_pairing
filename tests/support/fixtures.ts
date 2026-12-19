@@ -8,8 +8,8 @@ interface Fixtures {
 }
 
 export const test = base.extend<Fixtures>({
-  pairingPage: async ({ page }, use) => {
-    const pairingPage = new PairingPage(page)
+  pairingPage: async ({ page, isMobile }, use) => {
+    const pairingPage = new PairingPage(page, isMobile)
     await pairingPage.goto()
     await use(pairingPage)
   },

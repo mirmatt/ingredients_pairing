@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 
 import { getCuisine, getIngredient } from '@/data'
 import {
+  countByTaste,
+  countEntries,
   filterIngredients,
   getCuisineIngredients,
   getPairingSuggestions,
@@ -28,6 +30,12 @@ export function usePairingExplorer() {
 
   const cuisine = cuisineId ? getCuisine(cuisineId) : undefined
 
+  /** Number of ingredients of each taste family in the cuisine, before filtering */
+  const tasteCounts = useMemo(
+    () => countByTaste(cuisine ? getCuisineIngredients(cuisine) : []),
+    [cuisine],
+  )
+
   const ingredientGroups = useMemo(() => {
     if (!cuisine) return []
     const entries = filterIngredients(getCuisineIngredients(cuisine), filters)
@@ -41,8 +49,12 @@ export function usePairingExplorer() {
   }, [cuisine, selectedIds, matchMode, filters, sortKey])
 
   const selectedIngredients = selectedIds.map(getIngredient)
+  const ingredientCount = countEntries(ingredientGroups)
+  const pairingCount = countEntries(pairingGroups)
 
-  const hasActiveFilters = filters.query !== '' || filters.tastes.length > 0 || sortKey !== DEFAULT_SORT_KEY
+  /** Taste filters and a non-default sort: the settings tucked away in the filters panel */
+  const activeFilterCount = filters.tastes.length + (sortKey === DEFAULT_SORT_KEY ? 0 : 1)
+  const hasActiveFilters = filters.query !== '' || activeFilterCount > 0
 
   function selectCuisine(id: string) {
     if (id === cuisineId) return
@@ -82,10 +94,14 @@ export function usePairingExplorer() {
     selectedIds,
     selectedIngredients,
     ingredientGroups,
+    ingredientCount,
     pairingGroups,
+    pairingCount,
+    tasteCounts,
     filters,
     sortKey,
     matchMode,
+    activeFilterCount,
     hasActiveFilters,
     selectCuisine,
     toggleIngredient,
@@ -97,3 +113,5 @@ export function usePairingExplorer() {
     resetFilters,
   }
 }
+
+export type PairingExplorer = ReturnType<typeof usePairingExplorer>
