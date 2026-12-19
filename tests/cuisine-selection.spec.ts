@@ -1,23 +1,23 @@
 import { expect, test } from './support/fixtures.ts'
 
 test.describe('cuisine selection', () => {
-  test('lists the major cuisines and waits for a choice', async ({ pairingPage }) => {
+  test('shows every cuisine on the welcome screen', async ({ pairingPage }) => {
     const { page } = pairingPage
 
     await expect(page).toHaveTitle('Ingredient Pairing')
+    await expect(page.getByRole('heading', { name: 'Choose a cuisine' })).toBeVisible()
     for (const cuisine of ['Italian', 'French', 'Japanese', 'Chinese', 'Indian', 'Mexican', 'Thai']) {
-      await expect(pairingPage.cuisineOption(cuisine)).toBeVisible()
+      await expect(pairingPage.cuisineCard(cuisine)).toBeVisible()
     }
     await expect(pairingPage.ingredientsSection).toBeHidden()
-    await expect(pairingPage.pairingsSection).toBeHidden()
   })
 
-  test('shows the ingredients of the chosen cuisine grouped by taste', async ({ pairingPage }) => {
+  test('choosing a cuisine card shows its ingredients grouped by taste', async ({ pairingPage }) => {
     const { ingredientsSection } = pairingPage
 
-    await pairingPage.selectCuisine('Italian')
+    await pairingPage.cuisineCard('Italian').click()
 
-    await expect(pairingPage.cuisineOption('Italian')).toBeChecked()
+    await expect(pairingPage.cuisineSelect).toHaveText(/Italian/)
     await expect(ingredientsSection.getByRole('heading', { name: 'Italian ingredients' })).toBeVisible()
 
     const herbalGroup = pairingPage.tasteGroup(ingredientsSection, 'Herbal & aromatic')
@@ -27,7 +27,7 @@ test.describe('cuisine selection', () => {
     await expect(pairingPage.chip(sourGroup, 'Basil')).toBeHidden()
   })
 
-  test('shows different ingredients for different cuisines', async ({ pairingPage }) => {
+  test('the header picker switches cuisine from anywhere', async ({ pairingPage }) => {
     const { ingredientsSection } = pairingPage
 
     await pairingPage.selectCuisine('Japanese')
@@ -42,11 +42,13 @@ test.describe('cuisine selection', () => {
   test('switching cuisine clears the selected ingredients', async ({ pairingPage }) => {
     await pairingPage.selectCuisine('Italian')
     await pairingPage.toggleIngredient(pairingPage.ingredientsSection, 'Tomato')
+    await pairingPage.showPairings()
     await expect(pairingPage.selectedList).toContainText('Tomato')
 
     await pairingPage.selectCuisine('Japanese')
+    await pairingPage.showPairings()
 
     await expect(pairingPage.selectedList).toBeHidden()
-    await expect(pairingPage.page.getByText('Pick one or more ingredients')).toBeVisible()
+    await expect(pairingPage.pairingsSection).toContainText('Select an ingredient to see what pairs well with it.')
   })
 })
